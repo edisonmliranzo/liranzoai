@@ -1812,14 +1812,18 @@ body {
 }
 
 /* ============================================
-   Responsive
+   Responsive — Tablet (≤768px)
    ============================================ */
 @media (max-width: 768px) {
+
+  /* Sidebar slides in as full overlay */
   .sidebar {
     position: fixed;
     left: 0;
     top: 0;
     bottom: 0;
+    width: 85vw;
+    max-width: 320px;
     z-index: 1000;
     box-shadow: var(--shadow-lg);
   }
@@ -1831,11 +1835,13 @@ body {
   .sidebar-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.5);
     z-index: 999;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
   }
 
   .sidebar-overlay.visible {
@@ -1843,45 +1849,556 @@ body {
     pointer-events: all;
   }
 
-  .quick-actions {
-    grid-template-columns: 1fr;
+  /* Top bar — compact */
+  .top-bar {
+    height: 52px;
+    padding: 0 12px;
+    gap: 8px;
   }
 
-  .message.user .message-bubble {
-    max-width: 90%;
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
   }
 
-  .welcome-title {
-    font-size: 22px;
+  .agent-selector {
+    padding: 5px 10px;
+    gap: 6px;
   }
 
+  .agent-name {
+    font-size: 12px;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .agent-dropdown-arrow {
+    display: none;
+  }
+
+  /* Agent dropdown — full width on mobile */
   .agent-dropdown {
-    left: -60px;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    top: 60px;
+    width: auto;
+    max-height: 70vh;
+    overflow-y: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
   }
 
+  .agent-option {
+    padding: 14px 12px;
+    min-height: 48px;
+  }
+
+  /* Hide top-bar badges on mobile */
   .status-badge,
   .memory-badge {
     display: none;
   }
-}
 
-@media (max-width: 480px) {
-  .top-bar {
-    padding: 0 12px;
-  }
-
-  .input-area {
-    padding: 12px;
-  }
-
-  .chat-area {
-    padding: 12px;
+  /* Welcome screen — compact */
+  .welcome-screen {
+    padding: 24px 16px;
   }
 
   .welcome-logo {
     width: 64px;
     height: 64px;
     font-size: 26px;
+    margin-bottom: 16px;
+  }
+
+  .welcome-title {
+    font-size: 22px;
+  }
+
+  .welcome-subtitle {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .quick-action {
+    padding: 14px;
+  }
+
+  .quick-action-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  /* Chat area */
+  .chat-area {
+    padding: 12px;
+  }
+
+  .message {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .message-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .message-bubble {
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .message.user .message-bubble {
+    max-width: 88%;
+  }
+
+  .message-bubble pre {
+    padding: 12px;
+    font-size: 12px;
+    margin: 8px -4px;
+    border-radius: var(--radius-sm);
+  }
+
+  .message-bubble pre code {
+    font-size: 12px;
+  }
+
+  .message-bubble h1 {
+    font-size: 18px;
+  }
+
+  .message-bubble h2 {
+    font-size: 16px;
+  }
+
+  .message-bubble h3 {
+    font-size: 14px;
+  }
+
+  .generated-image-container {
+    max-width: 100%;
+  }
+
+  .search-results {
+    padding: 10px;
+  }
+
+  /* Input area — compact & touch-friendly */
+  .input-area {
+    padding: 10px 12px 14px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .input-features {
+    gap: 4px;
+    margin-bottom: 8px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .input-features::-webkit-scrollbar {
+    display: none;
+  }
+
+  .feature-toggle {
+    padding: 6px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 32px;
+  }
+
+  .input-wrapper {
+    padding: 6px 6px 6px 12px;
+    border-radius: var(--radius-md);
+  }
+
+  .input-wrapper textarea {
+    font-size: 16px;
+    /* Prevents iOS zoom on focus */
+    min-height: 22px;
+    padding: 4px 0;
+  }
+
+  .send-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    font-size: 20px;
+  }
+
+  .input-action-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .input-footer {
+    font-size: 10px;
+    margin-top: 6px;
+  }
+
+  /* Settings modal — nearly full-screen on mobile */
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal {
+    max-width: 100%;
+    max-height: 92vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    animation: slideUpModal 0.35s var(--ease-out);
+  }
+
+  @keyframes slideUpModal {
+    from {
+      transform: translateY(100%);
+    }
+
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .modal-overlay.visible .modal {
+    transform: translateY(0);
+  }
+
+  .modal-header {
+    padding: 20px 16px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .modal-header::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border-glass);
+    margin: 0 auto 12px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .setting-group {
+    margin-bottom: 20px;
+  }
+
+  .setting-input,
+  .setting-select {
+    padding: 12px 14px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+
+  .setting-toggle-row {
+    padding: 8px 0;
+    gap: 12px;
+  }
+
+  .save-settings-btn {
+    padding: 14px;
+    font-size: 15px;
+    min-height: 48px;
+    margin-top: 16px;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+  }
+
+  /* Ollama model cards — single column on mobile */
+  .ollama-model-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ollama-model-card {
+    padding: 14px;
+    min-height: 48px;
+  }
+
+  /* Toast notifications — full width at top */
+  .toast-container {
+    top: 8px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .toast {
+    min-width: auto;
+    width: 100%;
+  }
+
+  /* Attached files — horizontal scroll */
+  .attached-files {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .attached-files::-webkit-scrollbar {
+    display: none;
+  }
+
+  .attached-file {
+    flex-shrink: 0;
+  }
+
+  /* Code block copy button — always visible on touch */
+  .copy-code-btn {
+    opacity: 1;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+/* ============================================
+   Responsive — Small Phone (≤480px)
+   ============================================ */
+@media (max-width: 480px) {
+
+  .sidebar {
+    width: 100vw;
+    max-width: none;
+  }
+
+  .sidebar-header {
+    padding: 16px;
+  }
+
+  .new-chat-btn {
+    margin: 12px 16px;
+  }
+
+  .top-bar {
+    height: 48px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .agent-selector {
+    padding: 4px 8px;
+  }
+
+  .agent-name {
+    max-width: 80px;
+    font-size: 11px;
+  }
+
+  .agent-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .chat-area {
+    padding: 8px;
+  }
+
+  .message {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .message-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  .message-bubble {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .message.user .message-bubble {
+    max-width: 92%;
+  }
+
+  .message-bubble pre {
+    padding: 10px;
+    margin: 6px -2px;
+  }
+
+  .input-area {
+    padding: 8px 10px 12px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .input-wrapper {
+    padding: 4px 4px 4px 10px;
+  }
+
+  .feature-toggle {
+    padding: 5px 8px;
+    font-size: 10px;
+    gap: 3px;
+  }
+
+  .send-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .input-action-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .welcome-screen {
+    padding: 20px 12px;
+  }
+
+  .welcome-logo {
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .welcome-title {
+    font-size: 20px;
+  }
+
+  .welcome-subtitle {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .quick-action {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .quick-action-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  .quick-action-title {
+    font-size: 12px;
+  }
+
+  .quick-action-desc {
+    font-size: 11px;
+  }
+
+  .input-footer {
+    font-size: 9px;
+  }
+
+  /* Modal fills entire screen on tiny phones */
+  .modal {
+    max-height: 95vh;
+  }
+
+  .modal-title {
+    font-size: 16px;
+  }
+
+  .setting-label {
+    font-size: 12px;
+  }
+
+  .setting-description {
+    font-size: 11px;
+  }
+}
+
+/* ============================================
+   iOS PWA Safe Areas
+   ============================================ */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .input-area {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .sidebar {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .top-bar {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* ============================================
+   Touch Device Optimizations
+   ============================================ */
+@media (hover: none) and (pointer: coarse) {
+
+  /* Remove hover effects that don't work on touch */
+  .quick-action:hover {
+    transform: none;
+  }
+
+  /* Active states for touch feedback */
+  .quick-action:active {
+    transform: scale(0.98);
+    background: var(--bg-card-hover);
+  }
+
+  .new-chat-btn:active {
+    transform: scale(0.97);
+  }
+
+  .send-btn:active {
+    transform: scale(0.92);
+  }
+
+  .chat-item:active {
+    background: var(--bg-glass-hover);
+  }
+
+  .feature-toggle:active {
+    transform: scale(0.95);
+  }
+
+  .ollama-model-card:hover {
+    transform: none;
+  }
+
+  .ollama-model-card:active {
+    transform: scale(0.98);
+    background: var(--bg-glass-hover);
+  }
+
+  /* Bigger chat item delete */
+  .chat-item-delete {
+    opacity: 1;
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Always-visible copy button */
+  .copy-code-btn {
+    opacity: 1;
   }
 }
 
